@@ -120,6 +120,7 @@ const PROJECTS: Project[] = [
 const CATEGORIES: Category[] = ['All', '微电影', '纪录片', '剧本', '分镜脚本', '活动统筹'];
 
 export default function App() {
+  console.log("Aura Portfolio initialized");
   const [activeCategory, setActiveCategory] = useState<Category>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
