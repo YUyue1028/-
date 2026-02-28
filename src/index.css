@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-brown: #BC8A5F;
+  --color-brand-cream: #F1E3D3;
+  --color-brand-beige: #F9F7F2;
+  --color-brand-sage: #526E48;
+  --color-brand-olive: #3A4D39;
+  
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-brand-olive/10 text-stone-800 selection:bg-brand-olive selection:text-white;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .film-grain {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 100; /* Ensure it's above everything */
+    opacity: 0.45;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    background-size: 300px; /* Make grain particles much larger */
+    mix-blend-mode: overlay; /* Stronger interaction with colors */
+    filter: contrast(180%) brightness(100%);
+    animation: grain-jitter 0.15s steps(2) infinite;
+  }
+
+  @keyframes grain-jitter {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-0.5%, -0.5%); }
+    50% { transform: translate(-1%, 0.5%); }
+    75% { transform: translate(0.5%, -1%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .train-window-frame {
+    @apply border-[12px] md:border-[24px] border-brand-olive shadow-[inset_0_0_40px_rgba(0,0,0,0.6)];
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2), transparent);
+  }
+
+  @keyframes forest-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .moving-forest {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    animation: forest-scroll 80s linear infinite;
+  }
+
+  .sun-rays {
+    background: linear-gradient(
+      115deg,
+      rgba(241, 227, 211, 0.3) 0%,
+      rgba(241, 227, 211, 0) 40%,
+      rgba(241, 227, 211, 0.2) 60%,
+      rgba(241, 227, 211, 0) 100%
+    );
+    filter: blur(40px);
+    transform: skewX(-20deg);
+  }
+
+  @keyframes light-flicker {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.8; }
+    70% { opacity: 0.5; }
+  }
+
+  .flickering-light {
+    animation: light-flicker 4s ease-in-out infinite;
+  }
+
+  @keyframes light-leak-flow {
+    0% { transform: translate(-30%, -30%) rotate(0deg) scale(1.2); opacity: 0; }
+    25% { opacity: 0.5; }
+    50% { transform: translate(20%, 10%) rotate(180deg) scale(1.8); opacity: 0.2; }
+    75% { opacity: 0.6; }
+    100% { transform: translate(-30%, -30%) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  .light-leak-global {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 5; /* Above background, below content */
+    background: radial-gradient(circle at center, 
+      rgba(255, 60, 0, 0.4) 0%, 
+      rgba(255, 120, 40, 0.2) 30%, 
+      transparent 70%
+    );
+    filter: blur(120px);
+    mix-blend-mode: screen;
+    animation: light-leak-flow 25s linear infinite;
+  }
+
+  .light-leak-global-alt {
+    animation-duration: 35s;
+    animation-delay: -10s;
+    background: radial-gradient(circle at center, 
+      rgba(255, 140, 0, 0.3) 0%, 
+      rgba(255, 80, 0, 0.1) 40%, 
+      transparent 80%
+    );
+  }
+
+  .golden-hour-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(212, 163, 115, 0.2) 0%,
+      rgba(250, 237, 205, 0.1) 50%,
+      rgba(204, 213, 174, 0.2) 100%
+    );
+  }
+
+  .halation {
+    filter: drop-shadow(0 0 8px rgba(254, 250, 224, 0.6));
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-brand-olive/20 rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-olive/40;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
